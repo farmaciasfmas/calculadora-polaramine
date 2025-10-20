@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Polaramine Niños</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      padding: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #bc3a86;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 20px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1em;
+    }
+    button {
+      margin-top: 20px;
+      background-color: #bc3a86;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 5px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #a73272;
+    }
+    .result {
+      margin-top: 20px;
+      background: #f3f3f3;
+      padding: 15px;
+      border-radius: 5px;
+      text-align: center;
+      font-size: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Calculadora de Dosis de Polaramine</h1>
+    <p>Calcula la dosis de Polaramine 0,4 mg/ml en niños según la edad.</p>
+    
+    <label for="edad">Edad del niño:</label>
+    <select id="edad">
+      <option value="">Selecciona una edad</option>
+      <option value="2-6">2 a 6 años</option>
+      <option value="6-12">6 a 12 años</option>
+      <option value="12+">12 años o más</option>
+    </select>
+
+    <label for="tomas">Número de tomas al día:</label>
+    <select id="tomas">
+      <option value="3">3 tomas</option>
+      <option value="4">4 tomas</option>
+    </select>
+
+    <button onclick="calcularDosis()">Calcular dosis</button>
+
+    <div class="result" id="resultado"></div>
+  </div>
+
+  <script>
+    function calcularDosis() {
+      const edad = document.getElementById("edad").value;
+      const tomas = parseInt(document.getElementById("tomas").value);
+      const resultado = document.getElementById("resultado");
+
+      let dosisMl = 0;
+      if (edad === "2-6") {
+        dosisMl = 1.25;
+      } else if (edad === "6-12") {
+        dosisMl = 2.5;
+      } else if (edad === "12+") {
+        dosisMl = 5;
+      } else {
+        resultado.innerHTML = "Por favor, selecciona una edad válida.";
+        return;
+      }
+
+      let dosisTexto = `${dosisMl} ml por toma, ${tomas} veces al día.`;
+      resultado.innerHTML = `<strong>Dosis recomendada:</strong><br>${dosisTexto}`;
+    }
+  </script>
+</body>
+</html>
